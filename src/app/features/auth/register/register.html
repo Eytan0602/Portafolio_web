@@ -1,0 +1,148 @@
+<!-- features/auth/register/register.component.html -->
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-950 via-purple-950/20 to-gray-950 px-4 py-12">
+  <div class="w-full max-w-md">
+    <!-- Logo y título -->
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-700 rounded-2xl mb-4">
+        <app-icon name="code" [size]="32" className="text-white"></app-icon>
+      </div>
+      <h1 class="text-3xl font-bold text-white mb-2">Únete a DevHub</h1>
+      <p class="text-gray-400">Crea tu cuenta y comparte tus proyectos</p>
+    </div>
+
+    <!-- Formulario -->
+    <div class="bg-gray-900/50 backdrop-blur-xl border border-gray-800 rounded-2xl p-8 shadow-2xl">
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-5">
+        <!-- Nombre -->
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-300 mb-2">
+            Nombre completo
+          </label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            placeholder="Juan Pérez"
+            [class.border-red-500]="name?.invalid && name?.touched"
+            class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+          <p *ngIf="name?.invalid && name?.touched" class="text-red-400 text-xs mt-1">
+            Mínimo 3 caracteres
+          </p>
+        </div>
+
+        <!-- Username -->
+        <div>
+          <label for="username" class="block text-sm font-medium text-gray-300 mb-2">
+            Nombre de usuario
+          </label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">@</span>
+            <input
+              id="username"
+              type="text"
+              formControlName="username"
+              placeholder="juanperez"
+              [class.border-red-500]="username?.invalid && username?.touched"
+              class="w-full pl-8 pr-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+          </div>
+          <p *ngIf="username?.invalid && username?.touched" class="text-red-400 text-xs mt-1">
+            Solo letras, números y guión bajo
+          </p>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-300 mb-2">
+            Email
+          </label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="tu@email.com"
+            [class.border-red-500]="email?.invalid && email?.touched"
+            class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+          <p *ngIf="email?.invalid && email?.touched" class="text-red-400 text-xs mt-1">
+            Email inválido
+          </p>
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label for="password" class="block text-sm font-medium text-gray-300 mb-2">
+            Contraseña
+          </label>
+          <div class="relative">
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="••••••••"
+              [class.border-red-500]="password?.invalid && password?.touched"
+              class="w-full pl-4 pr-12 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+            <button
+              type="button"
+              (click)="togglePassword()"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors">
+              <app-icon [name]="showPassword ? 'eye' : 'eye'" [size]="20"></app-icon>
+            </button>
+          </div>
+          <p *ngIf="password?.invalid && password?.touched" class="text-red-400 text-xs mt-1">
+            Mínimo 6 caracteres
+          </p>
+        </div>
+
+        <!-- Bio (opcional) -->
+        <div>
+          <label for="bio" class="block text-sm font-medium text-gray-300 mb-2">
+            Bio <span class="text-gray-500">(opcional)</span>
+          </label>
+          <textarea
+            id="bio"
+            formControlName="bio"
+            rows="2"
+            placeholder="Cuéntanos sobre ti..."
+            class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all resize-none">
+          </textarea>
+        </div>
+
+        <!-- Botón de registro -->
+        <button
+          type="submit"
+          [disabled]="isLoading"
+          class="w-full py-3 bg-gradient-to-r from-purple-500 to-purple-700 text-white font-semibold rounded-lg hover:from-purple-600 hover:to-purple-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-gray-900 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-purple-500/30">
+          <span *ngIf="!isLoading">Crear Cuenta</span>
+          <span *ngIf="isLoading" class="flex items-center justify-center gap-2">
+            <svg class="animate-spin h-5 w-5" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Creando cuenta...
+          </span>
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="relative my-6">
+        <div class="absolute inset-0 flex items-center">
+          <div class="w-full border-t border-gray-700"></div>
+        </div>
+        <div class="relative flex justify-center text-sm">
+          <span class="px-4 bg-gray-900/50 text-gray-400">¿Ya tienes cuenta?</span>
+        </div>
+      </div>
+
+      <!-- Link a login -->
+      <a 
+        routerLink="/auth/login"
+        class="block w-full py-3 text-center border-2 border-gray-700 text-gray-300 font-semibold rounded-lg hover:bg-gray-800 hover:border-gray-600 transition-all">
+        Iniciar Sesión
+      </a>
+    </div>
+
+    <!-- Footer -->
+    <p class="text-center text-gray-500 text-sm mt-8">
+      DevHub © 2025 - Red social para desarrolladores
+    </p>
+  </div>
+</div>

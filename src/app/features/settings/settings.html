@@ -1,0 +1,246 @@
+<!-- features/settings/settings.component.html -->
+<div class="max-w-3xl mx-auto">
+  <!-- Header -->
+  <div class="mb-8">
+    <h1 class="text-4xl font-bold text-white mb-2">Configuración</h1>
+    <p class="text-gray-400">Administra tu información personal y preferencias</p>
+  </div>
+
+  <form [formGroup]="settingsForm" (ngSubmit)="onSubmit()">
+    <!-- Información básica -->
+    <div class="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 mb-6">
+      <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+        <app-icon name="user" [size]="24"></app-icon>
+        Información Básica
+      </h2>
+
+      <div class="space-y-5">
+        <!-- Nombre -->
+        <div>
+          <label for="name" class="block text-sm font-semibold text-white mb-2">
+            Nombre completo *
+          </label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            placeholder="Juan Pérez"
+            [class.border-red-500]="name?.invalid && name?.touched"
+            class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+          <p *ngIf="name?.invalid && name?.touched" class="text-red-400 text-sm mt-1">
+            Mínimo 3 caracteres
+          </p>
+        </div>
+
+        <!-- Username -->
+        <div>
+          <label for="username" class="block text-sm font-semibold text-white mb-2">
+            Nombre de usuario *
+          </label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">@</span>
+            <input
+              id="username"
+              type="text"
+              formControlName="username"
+              placeholder="juanperez"
+              [class.border-red-500]="username?.invalid && username?.touched"
+              class="w-full pl-8 pr-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+          </div>
+          <p *ngIf="username?.invalid && username?.touched" class="text-red-400 text-sm mt-1">
+            Solo letras, números y guión bajo
+          </p>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="email" class="block text-sm font-semibold text-white mb-2">
+            Email *
+          </label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="tu@email.com"
+            [class.border-red-500]="email?.invalid && email?.touched"
+            class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+          <p *ngIf="email?.invalid && email?.touched" class="text-red-400 text-sm mt-1">
+            Email inválido
+          </p>
+        </div>
+
+        <!-- Bio -->
+        <div>
+          <label for="bio" class="block text-sm font-semibold text-white mb-2">
+            Bio
+          </label>
+          <textarea
+            id="bio"
+            formControlName="bio"
+            rows="3"
+            placeholder="Cuéntanos sobre ti..."
+            class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all resize-none">
+          </textarea>
+        </div>
+
+        <!-- Location -->
+        <div>
+          <label for="location" class="block text-sm font-semibold text-white mb-2">
+            Ubicación
+          </label>
+          <input
+            id="location"
+            type="text"
+            formControlName="location"
+            placeholder="Lima, Perú"
+            class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+        </div>
+
+        <!-- Website -->
+        <div>
+          <label for="website" class="block text-sm font-semibold text-white mb-2">
+            Sitio web
+          </label>
+          <input
+            id="website"
+            type="url"
+            formControlName="website"
+            placeholder="https://miportfolio.com"
+            class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+        </div>
+      </div>
+    </div>
+
+    <!-- Redes sociales -->
+    <div class="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 mb-6">
+      <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+        <app-icon name="link" [size]="24"></app-icon>
+        Redes Sociales
+      </h2>
+
+      <div class="space-y-5">
+        <!-- GitHub -->
+        <div>
+          <label for="github" class="block text-sm font-semibold text-white mb-2 flex items-center gap-2">
+            <app-icon name="github" [size]="18"></app-icon>
+            GitHub
+          </label>
+          <input
+            id="github"
+            type="url"
+            formControlName="github"
+            placeholder="https://github.com/usuario"
+            class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+        </div>
+
+        <!-- LinkedIn -->
+        <div>
+          <label for="linkedin" class="block text-sm font-semibold text-white mb-2">
+            LinkedIn
+          </label>
+          <input
+            id="linkedin"
+            type="url"
+            formControlName="linkedin"
+            placeholder="https://linkedin.com/in/usuario"
+            class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+        </div>
+
+        <!-- Twitter -->
+        <div>
+          <label for="twitter" class="block text-sm font-semibold text-white mb-2">
+            Twitter
+          </label>
+          <input
+            id="twitter"
+            type="url"
+            formControlName="twitter"
+            placeholder="https://twitter.com/usuario"
+            class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+        </div>
+      </div>
+    </div>
+
+    <!-- Habilidades -->
+    <div class="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 mb-6">
+      <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+        <app-icon name="code" [size]="24"></app-icon>
+        Habilidades
+        <span class="text-gray-400 font-normal text-sm">({{ selectedSkills.length }}/15)</span>
+      </h2>
+
+      <!-- Búsqueda -->
+      <div class="relative mb-4">
+        <!-- Continuación de settings.component.html -->
+        <app-icon 
+          name="search" 
+          [size]="20" 
+          className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+        </app-icon>
+        <input
+          type="text"
+          [(ngModel)]="searchSkill"
+          [ngModelOptions]="{standalone: true}"
+          placeholder="Buscar habilidades..."
+          class="w-full pl-10 pr-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+      </div>
+
+      <!-- Habilidades seleccionadas -->
+      <div *ngIf="selectedSkills.length > 0" class="flex flex-wrap gap-2 mb-4 p-4 bg-gray-900 rounded-lg border border-gray-700">
+        <button
+          *ngFor="let skill of selectedSkills"
+          type="button"
+          (click)="toggleSkill(skill)"
+          class="group flex items-center gap-2 px-3 py-2 bg-purple-500 text-white rounded-lg font-medium hover:bg-purple-600 transition-all">
+          <span>{{ skill }}</span>
+          <app-icon name="x" [size]="16" className="group-hover:rotate-90 transition-transform"></app-icon>
+        </button>
+      </div>
+
+      <!-- Grid de habilidades -->
+      <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2 max-h-64 overflow-y-auto p-4 bg-gray-900 rounded-lg border border-gray-700">
+        <button
+          *ngFor="let skill of filteredSkills"
+          type="button"
+          (click)="toggleSkill(skill)"
+          [class.bg-purple-500]="isSkillSelected(skill)"
+          [class.text-white]="isSkillSelected(skill)"
+          [class.border-purple-500]="isSkillSelected(skill)"
+          [class.bg-gray-800]="!isSkillSelected(skill)"
+          [class.text-gray-300]="!isSkillSelected(skill)"
+          [class.border-gray-700]="!isSkillSelected(skill)"
+          [disabled]="!isSkillSelected(skill) && selectedSkills.length >= 15"
+          class="px-3 py-2 border-2 rounded-lg text-sm font-medium hover:bg-purple-500 hover:text-white hover:border-purple-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-gray-800 disabled:hover:text-gray-300 disabled:hover:border-gray-700">
+          {{ skill }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="flex gap-4">
+      <button
+        type="button"
+        (click)="router.navigate(['/profile', currentUser?.username])"
+        class="flex-1 px-6 py-4 bg-gray-800 hover:bg-gray-700 text-white rounded-xl font-semibold transition-all">
+        Cancelar
+      </button>
+      
+      <button
+        type="submit"
+        [disabled]="settingsForm.invalid || isLoading"
+        class="flex-1 px-6 py-4 bg-gradient-to-r from-purple-500 to-purple-700 hover:from-purple-600 hover:to-purple-800 text-white rounded-xl font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-purple-500/30 flex items-center justify-center gap-2">
+        <span *ngIf="!isLoading" class="flex items-center gap-2">
+          <app-icon name="check" [size]="20"></app-icon>
+          Guardar Cambios
+        </span>
+        <span *ngIf="isLoading" class="flex items-center gap-2">
+          <svg class="animate-spin h-5 w-5" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          Guardando...
+        </span>
+      </button>
+    </div>
+  </form>
+</div>

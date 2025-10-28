@@ -1,0 +1,56 @@
+<!-- shared/components/sidebar/sidebar.component.html -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-gray-900 border-r border-gray-800 flex flex-col">
+  <!-- Logo -->
+  <div class="px-6 py-6 border-b border-gray-800">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-purple-700 rounded-lg flex items-center justify-center">
+        <app-icon name="code" [size]="24" className="text-white"></app-icon>
+      </div>
+      <span class="text-xl font-bold bg-gradient-to-r from-purple-400 to-purple-600 bg-clip-text text-transparent">
+        DevHub
+      </span>
+    </div>
+  </div>
+
+  <!-- Navegación principal -->
+  <nav class="flex-1 px-4 py-6">
+    <ul class="space-y-2">
+      <li *ngFor="let item of menuItems">
+        <a 
+          [routerLink]="item.route"
+          [class.bg-purple-500]="isActive(item.route) && item.highlight"
+          [class.bg-purple-500/10]="isActive(item.route) && !item.highlight"
+          [class.text-purple-400]="isActive(item.route)"
+          [class.text-gray-400]="!isActive(item.route)"
+          [class.hover:bg-purple-500]="item.highlight"
+          [class.hover:text-white]="item.highlight"
+          [class.hover:bg-gray-800]="!item.highlight"
+          [class.hover:text-white]="!item.highlight"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg transition-all font-medium group">
+          <app-icon 
+            [name]="item.icon" 
+            [size]="22"
+            [className]="isActive(item.route) ? 'text-purple-400' : 'text-gray-400 group-hover:text-white'">
+          </app-icon>
+          <span>{{ item.label }}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Usuario actual -->
+  <div class="px-4 py-4 border-t border-gray-800">
+    <a 
+      [routerLink]="['/profile', currentUser?.username]"
+      class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-800 transition-all">
+      <img 
+        [src]="currentUser?.avatar" 
+        [alt]="currentUser?.name"
+        class="w-10 h-10 rounded-full border-2 border-purple-500">
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-medium text-white truncate">{{ currentUser?.name }}</p>
+        <p class="text-xs text-gray-400 truncate">{{ '@' + currentUser?.username }}</p>
+      </div>
+    </a>
+  </div>
+</aside>
